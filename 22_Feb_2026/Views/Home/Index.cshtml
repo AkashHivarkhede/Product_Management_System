@@ -1,0 +1,103 @@
+﻿
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container-fluid p-0">
+
+    <!-- HERO SECTION -->
+    <div class="hero-section text-white text-center d-flex align-items-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Product Management System</h1>
+            <p class="lead">
+                Manage Categories and Products Easily with ASP.NET Core MVC
+            </p>
+
+            <div class="mt-4">
+                <a asp-controller="Category"
+                   asp-action="Index"
+                   class="btn btn-light btn-lg rounded-pill me-2 shadow">
+                    View Categories
+                </a>
+
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   class="btn btn-outline-light btn-lg rounded-pill shadow">
+                    View Products
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <div class="container mt-5">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-primary">Project Features</h2>
+            <p class="text-muted">
+                Simple, Clean & Professional Product Management
+            </p>
+        </div>
+
+        <div class="row text-center">
+
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow feature-card h-100">
+                    <div class="card-body">
+                        <h4 class="text-success">Category Management</h4>
+                        <p class="text-muted">
+                            Create, View and Manage Product Categories.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow feature-card h-100">
+                    <div class="card-body">
+                        <h4 class="text-primary">Product Management</h4>
+                        <p class="text-muted">
+                            Add Products and Assign Them to Categories.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow feature-card h-100">
+                    <div class="card-body">
+                        <h4 class="text-warning">Responsive Design</h4>
+                        <p class="text-muted">
+                            Fully Responsive and Mobile-Friendly UI.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+    .hero-section {
+        height: 70vh;
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+    }
+
+    .feature-card {
+        border-radius: 15px;
+        transition: 0.3s ease-in-out;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+        }
+
+    body {
+        background-color: #f4f6f9;
+    }
+</style>

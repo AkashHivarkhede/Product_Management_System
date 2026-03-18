@@ -1,0 +1,192 @@
+﻿
+@model IEnumerable<Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="container-fluid p-0">
+
+    <!-- HERO HEADER -->
+    <div class="order-hero text-white text-center py-4">
+        <h2 class="fw-bold mb-1">My Orders</h2>
+        <p class="mb-0">Track and manage your purchases</p>
+    </div>
+
+    <!-- CONTENT SECTION -->
+    <div class="container mt-5 mb-5">
+
+        <div class="card border-0 shadow-lg rounded-4">
+
+            <div class="card-body p-4">
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle table-hover">
+
+                        <thead class="table-dark text-center">
+                            <tr>
+                                <th>Order Id</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th style="min-width:120px;">Details</th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="text-center">
+
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var order in Model)
+                                {
+                                    <tr>
+
+                                        <td class="fw-semibold">
+                                            #@order.Id
+                                        </td>
+
+                                        <td>
+                                            @order.OrderDate.ToString("dd MMM yyyy")
+                                        </td>
+
+                                        <td class="fw-bold text-success">
+                                            ₹ @order.TotalAmount
+                                        </td>
+
+                                        <td>
+
+                                            @if (order.Status == "Pending")
+                                            {
+                                                <span class="badge bg-warning text-dark">
+                                                    Pending
+                                                </span>
+                                            }
+                                            else if (order.Status == "Shipped")
+                                            {
+                                                <span class="badge bg-info text-dark">
+                                                    Shipped
+                                                </span>
+                                            }
+                                            else if (order.Status == "Delivered")
+                                            {
+                                                <span class="badge bg-success">
+                                                    Delivered
+                                                </span>
+                                            }
+                                            else if (order.Status == "Cancelled")
+                                            {
+                                                <span class="badge bg-danger">
+                                                    Cancelled
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary">
+                                                    @order.Status
+                                                </span>
+                                            }
+
+
+                                        </td>
+
+                                        <td>
+
+                                            <a asp-action="Details"
+                                            asp-route-id="@order.Id"
+                                            class="btn btn-outline-primary btn-sm rounded-pill">
+                                                View Details
+                                            </a>
+
+
+                                            @if (order.Status == "Pending")
+                                            {
+                                                <form asp-action="CancelOrder" method="post" asp-controller="Order" style="display:inline;"
+                                                      onsubmit="return confirm('Are you sure you want to cancel this order?');">
+
+                                                    <input type="hidden" name="id" value="@order.Id" />
+
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">
+                                                        Cancel
+                                                    </button>
+
+                                                </form>
+                                            }
+
+                                        </td>
+
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5">
+
+                                        <div class="alert alert-warning mt-3">
+                                            You have no orders yet.
+                                        </div>
+
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+    body {
+        background-color: #f4f6f9;
+    }
+
+    /* HERO HEADER */
+    .order-hero {
+        background: linear-gradient(45deg,#0d6efd,#6610f2);
+    }
+
+    /* CARD HOVER EFFECT */
+    .card {
+        transition: 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 35px rgba(0,0,0,0.15);
+        }
+
+    /* TABLE HOVER */
+    .table-hover tbody tr:hover {
+        background-color: #f1f3ff;
+        transition: 0.2s ease;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @@media (max-width: 768px) {
+        .table
+
+    {
+        font-size: 14px;
+    }
+
+    .btn-sm {
+        font-size: 12px;
+    }
+
+    .order-hero h2 {
+        font-size: 22px;
+    }
+
+    }
+</style>

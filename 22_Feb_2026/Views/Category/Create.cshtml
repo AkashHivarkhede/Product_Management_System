@@ -1,0 +1,116 @@
+﻿@using Core.Entities
+
+@model Category
+
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="container-fluid p-0">
+
+    <!-- SMALL HEADER -->
+    <div class="form-hero text-white text-center py-4">
+        <h2 class="fw-bold mb-1">Create Category</h2>
+        <p class="mb-0">Add a new product category</p>
+    </div>
+
+    <!-- FORM SECTION -->
+    <div class="container mt-5 mb-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-sm-12">
+
+                <div class="card border-0 shadow-lg rounded-4 form-card">
+
+                    <div class="card-body p-5">
+
+                        <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+                            <div asp-validation-summary="ModelOnly"
+                                 class="alert alert-danger rounded-3"></div>
+
+                            <!-- Category Name (Floating Label) -->
+                            <div class="form-floating mb-4">
+                                <input asp-for="Name"
+                                       class="form-control"
+                                       placeholder="Category Name" />
+                                <label asp-for="Name"></label>
+                                <span asp-validation-for="Name"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="ImageFile"
+                                       class="form-label">Category Image</label>
+                                       <input asp-for="ImageFile" type="file" class="form-control" />
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-grid gap-3 mt-4">
+                                <button type="submit"
+                                        class="btn btn-gradient btn-lg rounded-pill">
+                                    Save Category
+                                </button>
+
+                                <a asp-action="Index"
+                                   class="btn btn-outline-secondary rounded-pill">
+                                    Cancel
+                                </a>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    /* HEADER */
+    .form-hero {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+    }
+
+    /* CARD */
+    .form-card {
+        transition: all 0.3s ease-in-out;
+    }
+
+        .form-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.15);
+        }
+
+    /* INPUT FOCUS */
+    .form-control:focus {
+        border-color: #6610f2;
+        box-shadow: 0 0 8px rgba(102, 16, 242, 0.4);
+    }
+
+    /* GRADIENT BUTTON */
+    .btn-gradient {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+        color: white;
+        border: none;
+        transition: 0.3s;
+    }
+
+        .btn-gradient:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+</style>

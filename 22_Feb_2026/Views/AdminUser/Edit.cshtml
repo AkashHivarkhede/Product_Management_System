@@ -1,0 +1,86 @@
+﻿@model User
+
+@{
+    ViewData["Title"] = "Change User Role";
+}
+
+<div class="container-fluid p-0">
+
+    <div class="user-hero text-white text-center py-4">
+        <h2 class="fw-bold mb-1">Change User Role</h2>
+        <p class="mb-0">Modify role for @Model.Name</p>
+    </div>
+
+    <div class="container mt-5 mb-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-sm-12">
+
+                <div class="card border-0 shadow-lg rounded-4">
+
+                    <div class="card-body p-5">
+
+                        <form asp-action="Edit" method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="id" value="@Model.Id" />
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">User</label>
+                                <input class="form-control" value="@Model.Name" readonly />
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Select Role</label>
+
+                                <select name="roleName" class="form-select">
+                                    @foreach (var role in ViewBag.Roles)
+                                    {
+                                        <option value="@role.Name"
+                                                selected="@(role.Name == Model.RoleName)">
+                                            @role.Name
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="d-grid gap-3">
+                                <button type="submit"
+                                        class="btn btn-warning btn-lg rounded-pill">
+                                    Update Role
+                                </button>
+
+                                <a asp-action="Index"
+                                   class="btn btn-outline-secondary rounded-pill">
+                                    Cancel
+                                </a>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .user-hero {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 25px 35px rgba(0,0,0,0.15);
+    }
+</style>

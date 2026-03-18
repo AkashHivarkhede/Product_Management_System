@@ -1,0 +1,179 @@
+﻿
+
+@using Core.Entities
+
+@model Category
+
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="container-fluid p-0">
+
+    <!-- SMALL HEADER -->
+    <div class="form-hero text-white text-center py-4">
+        <h2 class="fw-bold mb-1">Create Category</h2>
+        <p class="mb-0">Add a new product category</p>
+    </div>
+
+    <!-- FORM SECTION -->
+    <div class="container mt-5 mb-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-sm-12">
+
+                <div class="card border-0 shadow-lg rounded-4 form-card">
+
+                    <div class="card-body p-5">
+                        
+                        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+
+                            <div asp-validation-summary="ModelOnly"
+                            class="alert alert-danger rounded-3"></div>
+
+                            <!-- Category Name (Floating Label) -->
+                            <div class="form-floating mb-4">
+                                <input asp-for="Name"
+                                class="form-control"
+                                placeholder="Category Name" />
+                                <label asp-for="Name"></label>
+                                <span asp-validation-for="Name"
+                                class="text-danger small"></span>
+                            </div>
+
+                            <!--Image Section -->
+
+                            <div class="mb-4">
+                                <label class="form-label">Current Image</label>
+
+                                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                                {
+                                    <div class="image-preview-card mb-4 text-center">
+                                        <div class="mb-2">
+                                            <img src="@Url.Content(Model.ImagePath)" class="img-fluid rounded shadow" style="max-height=150px;" />
+                                        </div>
+
+                                        <div class="mt-3">
+                                            <small class="badge bg-light text-dark shadow-sm">
+                                                @Model.ImagePath
+                                            </small>
+                                        </div>
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="image-preview-card empty-preview mb-4 text-center">
+                                        <p class="text-muted mb-0">
+                                            No image uploaded
+                                        </p>
+                                    </div>
+                                }
+
+                            </div>
+
+                            <!--Uploading new image-->
+
+                            <div class="form-floating">
+                                <input asp-for="ImageFile" type="file" class="form-control" placeholder="Upload Image" />
+                                <label asp-for="ImageFile">Change Image</label>
+                            </div>
+                            <span asp-validation-for="ImageFile"
+                                  class="text-danger small"></span>
+
+                            <!-- Buttons -->
+                            <div class="d-grid gap-3 mt-4">
+                                <button type="submit"
+                                        class="btn btn-gradient btn-lg rounded-pill">
+                                    Save Category
+                                </button>
+
+                                <a asp-action="Index"
+                                   class="btn btn-outline-secondary rounded-pill">
+                                    Cancel
+                                </a>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    /* HEADER */
+    .form-hero {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+    }
+
+    /* CARD */
+    .form-card {
+        transition: all 0.3s ease-in-out;
+    }
+
+        .form-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.15);
+        }
+
+    /* INPUT FOCUS */
+    .form-control:focus {
+        border-color: #6610f2;
+        box-shadow: 0 0 8px rgba(102, 16, 242, 0.4);
+    }
+
+    /* GRADIENT BUTTON */
+    .btn-gradient {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+        color: white;
+        border: none;
+        transition: 0.3s;
+    }
+
+        .btn-gradient:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+    /* IMAGE PREVIEW CARD */
+    .image-preview-card {
+        padding: 20px;
+        border-radius: 20px;
+        background: #ffffff;
+        border: 1px solid #eee;
+        transition: 0.3s ease;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+        .image-preview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+        }
+
+    .preview-img {
+        max-height: 180px;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+
+    .empty-preview {
+        background: #f8f9fa;
+        border: 2px dashed #ccc;
+    }
+
+</style>

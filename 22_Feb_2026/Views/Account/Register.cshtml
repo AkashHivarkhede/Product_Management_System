@@ -1,0 +1,144 @@
+﻿@model User
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container-fluid p-0">
+
+    <!-- HERO -->
+    <div class="auth-hero text-white text-center py-4">
+        <h2 class="fw-bold mb-1">Create Account</h2>
+        <p class="mb-0">Join the system and start managing products</p>
+    </div>
+
+    <!-- FORM SECTION -->
+    <div class="container mt-5 mb-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8 col-sm-12">
+
+                <div class="card border-0 shadow-lg rounded-4 form-card">
+
+                    <div class="card-body p-5">
+
+                        <form asp-action="Register" method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <div asp-validation-summary="ModelOnly"
+                                 class="alert alert-danger rounded-3"></div>
+
+                            <!-- Name -->
+                            <div class="form-floating mb-4">
+                                <input asp-for="Name" class="form-control" placeholder="Name" />
+                                <label asp-for="Name"></label>
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-floating mb-4">
+                                <input asp-for="Email" class="form-control" placeholder="Email" />
+                                <label asp-for="Email"></label>
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="form-floating mb-4">
+                                <input asp-for="Password" type="password" class="form-control" placeholder="Password" />
+                                <label asp-for="Password"></label>
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Date of Birth -->
+                            <div class="mb-4">
+                                <label asp-for="DateOfBirth" class="form-label fw-bold"></label>
+                                <input asp-for="DateOfBirth" type="date" class="form-control" />
+                                <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Gender -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Gender</label>
+                                <select asp-for="Gender" class="form-select">
+                                    <option value="">-- Select Gender --</option>
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Other</option>
+                                </select>
+                                <span asp-validation-for="Gender" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Age -->
+                            <div class="form-floating mb-4">
+                                <input asp-for="Age" type="number" class="form-control" placeholder="Age" />
+                                <label asp-for="Age"></label>
+                                <span asp-validation-for="Age" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-grid gap-3 mt-4">
+                                <button type="submit"
+                                        class="btn btn-gradient btn-lg rounded-pill">
+                                    Register
+                                </button>
+
+                                <a asp-action="Login"
+                                   class="btn btn-outline-secondary rounded-pill">
+                                    Already have an account?
+                                </a>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    body { background-color: #f4f6f9; }
+
+    .auth-hero {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+    }
+
+    .form-card {
+        transition: 0.3s ease;
+    }
+
+    .form-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 25px 35px rgba(0,0,0,0.15);
+    }
+
+    .form-control:focus {
+        border-color: #6610f2;
+        box-shadow: 0 0 8px rgba(102,16,242,.4);
+    }
+
+    .btn-gradient {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+        color: white;
+        border: none;
+    }
+
+    .btn-gradient:hover {
+        opacity: .9;
+        transform: scale(1.02);
+    }
+
+    @@media (max-width:768px){
+        .card-body { padding: 2rem !important; }
+    }
+</style>

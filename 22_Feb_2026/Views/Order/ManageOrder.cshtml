@@ -1,0 +1,287 @@
+﻿
+@model IEnumerable<Order>
+
+@{
+    ViewData["Title"] = "Manage Orders";
+
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 0;
+    int pageSize = ViewBag.PageSize ?? 10;
+    string search = ViewBag.Search ?? "";
+}
+
+<div class="container-fluid p-0">
+
+    <!-- HERO HEADER -->
+    <div class="order-admin-hero text-white text-center py-4">
+        <h2 class="fw-bold mb-1">Manage Orders</h2>
+        <p class="mb-0">Admin panel for monitoring and updating orders</p>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container mt-5 mb-5">
+
+        <div class="card border-0 shadow-lg rounded-4">
+
+            <div class="card-body p-4">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark text-center">
+                            <tr>
+                                <th>Order Id</th>
+                                <th>User</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th style="min-width:220px;">Update</th>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <th>Delete</th>
+                                }
+                            </tr>
+                        </thead>
+
+                        <tbody class="text-center">
+
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var order in Model)
+                                {
+
+                                    <tr>
+
+                                        <td class="fw-semibold">
+                                            #@order.Id
+                                        </td>
+
+                                        <td>
+                                            @order.User.Name
+                                        </td>
+
+                                        <td>
+                                            @order.OrderDate.ToString("dd MMM yyyy")
+                                        </td>
+
+                                        <td class="fw-bold text-success">
+                                            ₹ @order.TotalAmount
+                                        </td>
+
+                                        <td>
+
+                                            @if (order.Status == "Pending")
+                                            {
+                                                <span class="badge bg-warning text-dark">
+                                                    Pending
+                                                </span>
+                                            }
+                                            else if (order.Status == "Shipped")
+                                            {
+                                                <span class="badge bg-info text-dark">
+                                                    Shipped
+                                                </span>
+                                            }
+                                            else if (order.Status == "Delivered")
+                                            {
+                                                <span class="badge bg-success">
+                                                    Delivered
+                                                </span>
+                                            }
+                                            else if (order.Status == "Cancelled")
+                                            {
+                                                <span class="badge bg-danger">
+                                                    Cancelled
+                                                </span>
+                                            }
+
+                                        </td>
+
+                                        <td>
+
+                                            <form asp-action="UpdateStatus"
+                                            method="post"
+                                            class="d-flex gap-2 justify-content-center flex-wrap">
+
+                                                <input type="hidden"
+                                                name="id"
+                                                value="@order.Id" />
+
+                                                <select name="status"
+                                                class="form-select form-select-sm w-auto">
+
+                                                    <option value="Pending">Pending</option>
+                                                    <option value="Shipped">Shipped</option>
+                                                    <option value="Delivered">Delivered</option>
+                                                    <option value="Cancelled">Cancelled</option>
+
+                                                </select>
+
+                                                <button class="btn btn-outline-success btn-sm rounded-pill">
+                                                    Update
+                                                </button>
+
+                                            </form>
+
+                                        </td>
+
+                                        @if (User.IsInRole("Admin"))
+                                        {
+                                            <td>
+
+                                                <form asp-action="Delete"
+                                                      method="post"
+                                                      onsubmit="return confirm('Delete this order?');">
+
+                                                    <input type="hidden"
+                                                           name="id"
+                                                           value="@order.Id" />
+
+                                                    <button class="btn btn-outline-danger btn-sm rounded-pill">
+                                                        Delete
+                                                    </button>
+
+                                                </form>
+
+                                            </td>
+                                        }
+
+                                    </tr>
+
+                                }
+                            }
+                            else
+                            {
+
+                                <tr>
+                                    <td colspan="7">
+
+                                        <div class="alert alert-warning mt-3">
+                                            No orders found.
+                                        </div>
+
+                                    </td>
+                                </tr>
+
+                            }
+
+                            
+                      
+
+                        </tbody>
+
+
+
+                    </table>
+
+                    <!-- PAGINATION -->
+                    @if (totalPages > 1)
+                    {
+                        <nav class="mt-4">
+                            <ul class="pagination justify-content-center flex-wrap">
+
+                                <!-- Previous -->
+                                <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                                    <a class="page-link"
+                                       asp-action="ManageOrder"
+                                       asp-route-search="@search"
+                                       asp-route-pageNumber="@(currentPage - 1)"
+                                       asp-route-pageSize="@pageSize">
+                                        «
+                                    </a>
+                                </li>
+
+                                <!-- Page Numbers -->
+                                @for (int i = 1; i <= totalPages; i++)
+                                {
+                                    <li class="page-item @(i == currentPage ? "active" : "")">
+                                        <a class="page-link"
+                                           asp-action="ManageOrder"
+                                           asp-route-search="@search"
+                                           asp-route-pageNumber="@i"
+                                           asp-route-pageSize="@pageSize">
+                                            @i
+                                        </a>
+                                    </li>
+                                }
+
+                                <!-- Next -->
+                                <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                                    <a class="page-link"
+                                       asp-action="ManageOrder"
+                                       asp-route-search="@search"
+                                       asp-route-pageNumber="@(currentPage + 1)"
+                                       asp-route-pageSize="@pageSize">
+                                        »
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </nav>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+    body {
+        background-color: #f4f6f9;
+    }
+
+    /* HERO HEADER */
+    .order-admin-hero {
+        background: linear-gradient(45deg,#0d6efd,#6610f2);
+    }
+
+    /* CARD */
+    .card {
+        transition: 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 35px rgba(0,0,0,0.15);
+        }
+
+    /* TABLE HOVER */
+    .table-hover tbody tr:hover {
+        background-color: #f1f3ff;
+        transition: 0.2s ease;
+    }
+
+    .pagination .page-item.active .page-link {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+        border: none;
+        color: white;
+    }
+
+    /* RESPONSIVE */
+    @@media (max-width:768px) {
+        .table
+
+    {
+        font-size: 14px;
+    }
+
+    .btn-sm {
+        font-size: 12px;
+    }
+
+    .order-admin-hero h2 {
+        font-size: 22px;
+    }
+
+    select {
+        font-size: 13px;
+    }
+
+    }</style>

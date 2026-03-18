@@ -1,0 +1,155 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar">
+
+            <h4 class="text-white text-center mt-4">Admin Panel</h4>
+
+            <ul class="nav flex-column mt-4">
+
+                <li class="nav-item">
+                    <a class="nav-link text-white"
+                    asp-controller="Category"
+                    asp-action="Index">
+                        Manage Categories
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white"
+                    asp-controller="Product"
+                    asp-action="Index">
+                        Manage Products
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white"
+                    asp-controller="AdminUser"
+                    asp-action="Index">
+                        Manage Users
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white"
+                       asp-controller="Order"
+                       asp-action="ManageOrder">
+                        Manage Orders
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white"
+                    asp-controller="Account"
+                    asp-action="Logout">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 p-5">
+
+            <h2 class="fw-bold">Welcome, @User.Identity.Name 👋</h2>
+            <p class="text-muted">Role: @User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</p>
+
+            <div class="row mt-4">
+
+                <!-- Card 1 -->
+                <div class="col-md-4 mt-3">
+                    <div class="card shadow dashboard-card">
+                        <div class="card-body text-center">
+                            <h4>Categories</h4>
+                            <p>Manage product categories</p>
+                            <a asp-controller="Category"
+                            asp-action="Index"
+                            class="btn btn-primary rounded-pill px-5">
+                                Go
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-md-4 mt-3">
+                    <div class="card shadow dashboard-card">
+                        <div class="card-body text-center">
+                            <h4>Products</h4>
+                            <p>Manage all products</p>
+                            <a asp-controller="Product"
+                            asp-action="Index"
+                               class="btn btn-success rounded-pill px-5">
+                                Go
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+
+
+                <div class="col-md-4 mt-3">
+                    <div class="card shadow dashboard-card">
+                        <div class="card-body text-center">
+                            <h4>Orders</h4>
+                            <p>Manage all Orders</p>
+                            <a asp-controller="Order" asp-action="ManageOrder" class="btn btn-secondary rounded-pill px-5">Go</a>
+                        </div>
+                    </div>
+                </div>     
+
+                <!-- Card 4 -->
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="col-md-4 mt-3">
+                        <div class="card shadow dashboard-card">
+                            <div class="card-body text-center">
+                                <h4>Users</h4>
+                                <p>Manage all Users</p>
+                                <a asp-controller="AdminUser" asp-action="Index" class="btn btn-warning rounded-pill px-5">Go</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .sidebar {
+        background: linear-gradient(180deg, #0d6efd, #6610f2);
+        min-height: 100vh;
+    }
+
+    .nav-link {
+        padding: 12px;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+    .dashboard-card {
+        border-radius: 15px;
+        transition: 0.3s ease;
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.15);
+        }
+</style>

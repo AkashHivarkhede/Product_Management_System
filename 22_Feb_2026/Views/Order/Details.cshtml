@@ -1,0 +1,235 @@
+﻿@* @model Order *@
+
+@* <div class="container mt-5"> *@
+
+@*     <h2 class="fw-bold text-primary mb-4"> *@
+@*         Order #@Model.Id *@
+@*     </h2> *@
+
+@*     <div class="card shadow p-4"> *@
+
+@*         <p><strong>Date:</strong> @Model.OrderDate</p> *@
+@*         <p><strong>Status:</strong> @Model.Status</p> *@
+@*         <p><strong>Total:</strong> ₹ @Model.TotalAmount</p> *@
+
+@*         <hr /> *@
+
+@*         <h4>Products</h4> *@
+
+@*         <table class="table table-bordered"> *@
+
+@*             <thead> *@
+@*                 <tr> *@
+@*                     <th>Product</th> *@
+@*                     <th>Quantity</th> *@
+@*                     <th>Price</th> *@
+@*                     <th>Total</th> *@
+@*                 </tr> *@
+@*             </thead> *@
+
+@*             <tbody> *@
+
+@*                 @foreach (var item in Model.OrderItems) *@
+@*                 { *@
+@*                     <tr> *@
+
+@*                         <td>@item.Product.Name</td> *@
+@*                         <td>@item.Quantity</td> *@
+@*                         <td>₹ @item.Price</td> *@
+@*                         <td>₹ @(item.Quantity * item.Price)</td> *@
+
+@*                     </tr> *@
+@*                 } *@
+
+@*             </tbody> *@
+
+@*         </table> *@
+
+@*     </div> *@
+
+@* </div> *@
+
+
+@model Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container-fluid p-0">
+
+    <!-- HERO HEADER -->
+    <div class="order-details-hero text-white text-center py-4">
+        <h2 class="fw-bold mb-1">Order Details</h2>
+        <p class="mb-0">Order #@Model.Id</p>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container mt-5 mb-5">
+
+        <div class="card border-0 shadow-lg rounded-4">
+
+            <div class="card-body p-4">
+
+                <!-- ORDER SUMMARY -->
+                <div class="row mb-4 text-center">
+
+                    <div class="col-md-4">
+                        <h6 class="text-muted">Order Date</h6>
+                        <h5>@Model.OrderDate.ToString("dd MMM yyyy")</h5>
+                    </div>
+
+                    <div class="col-md-4">
+                        <h6 class="text-muted">Status</h6>
+
+                        @if (Model.Status == "Pending")
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+                        }
+                        else if (Model.Status == "Shipped")
+                        {
+                            <span class="badge bg-info text-dark">
+                                Shipped
+                            </span>
+                        }
+                        else if (Model.Status == "Delivered")
+                        {
+                            <span class="badge bg-success">
+                                Delivered
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                @Model.Status
+                            </span>
+                        }
+
+                    </div>
+
+                    <div class="col-md-4">
+                        <h6 class="text-muted">Total Amount</h6>
+                        <h4 class="text-success fw-bold">
+                            ₹ @Model.TotalAmount
+                        </h4>
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <!-- PRODUCTS -->
+                <h4 class="fw-bold mb-3">Ordered Products</h4>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark text-center">
+
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody class="text-center">
+
+                            @foreach (var item in Model.OrderItems)
+                            {
+
+                                <tr>
+
+                                    <td class="fw-semibold">
+                                        @item.Product.Name
+                                    </td>
+
+                                    <td>
+                                        @item.Quantity
+                                    </td>
+
+                                    <td>
+                                        ₹ @item.Price
+                                    </td>
+
+                                    <td class="text-success fw-bold">
+                                        ₹ @(item.Quantity * item.Price)
+                                    </td>
+
+                                </tr>
+
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- BACK BUTTON -->
+                <div class="text-center mt-4">
+
+                    <a asp-action="MyOrders"
+                       class="btn btn-outline-primary rounded-pill px-4">
+                        Back to Orders
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+    body {
+        background-color: #f4f6f9;
+    }
+
+    /* HERO HEADER */
+    .order-details-hero {
+        background: linear-gradient(45deg,#0d6efd,#6610f2);
+    }
+
+    /* CARD */
+    .card {
+        transition: 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 35px rgba(0,0,0,0.15);
+        }
+
+    /* TABLE HOVER */
+    .table-hover tbody tr:hover {
+        background-color: #f1f3ff;
+        transition: 0.2s ease;
+    }
+
+    /* RESPONSIVE */
+    @@media (max-width:768px) {
+        .table
+
+    {
+        font-size: 14px;
+    }
+
+    .order-details-hero h2 {
+        font-size: 22px;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    }</style>

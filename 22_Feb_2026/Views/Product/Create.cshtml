@@ -1,0 +1,152 @@
+﻿@using Core.Entities;
+
+
+
+@model Product
+
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<div class="container-fluid p-0">
+
+    <!-- SMALL HEADER (Minimal Hero) -->
+    <div class="form-hero text-white text-center py-4">
+        <h2 class="fw-bold mb-1">Create Product</h2>
+        <p class="mb-0">Fill in the details below</p>
+    </div>
+
+    <!-- FORM SECTION -->
+    <div class="container mt-5 mb-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-sm-12">
+
+                <div class="card border-0 shadow-lg rounded-4 form-card">
+
+                    <div class="card-body p-5">
+
+                        <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+                            <div asp-validation-summary="ModelOnly"
+                                 class="alert alert-danger rounded-3"></div>
+
+                            <!-- Product Name (Floating Label) -->
+                            <div class="form-floating mb-4">
+                                <input asp-for="Name"
+                                       class="form-control"
+                                       placeholder="Product Name" />
+                                <label asp-for="Name"></label>
+                                <span asp-validation-for="Name"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <!-- Price -->
+                            <div class="form-floating mb-4">
+                                <input asp-for="Price"
+                                       class="form-control"
+                                       placeholder="Price" />
+                                <label asp-for="Price"></label>
+                                <span asp-validation-for="Price"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">
+                                    Select Category
+                                </label>
+
+                                <select asp-for="CategoryId"
+                                        class="form-select form-select-lg">
+                                    <option value="">-- Select Category --</option>
+
+                                    @foreach (var item in ViewBag.Categories)
+                                    {
+                                        <option value="@item.Id"
+                                                selected="@(item.Id == Model.CategoryId)">
+                                            @item.Name
+                                        </option>
+                                    }
+                                </select>
+
+                                <div class="mb-4">
+                                    <label asp-for="ImageFile"
+                                           class="form-label">Category Image</label>
+                                    <input asp-for="ImageFile" type="file" class="form-control" />
+                                </div>
+
+                                <span asp-validation-for="CategoryId"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-grid gap-3 mt-4">
+                                <button type="submit"
+                                        class="btn btn-gradient btn-lg rounded-pill">
+                                    Save Product
+                                </button>
+
+                                <a asp-action="Index"
+                                   class="btn btn-outline-secondary rounded-pill">
+                                    Cancel
+                                </a>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    /* SMALL HERO */
+    .form-hero {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+    }
+
+    /* FORM CARD */
+    .form-card {
+        transition: all 0.3s ease-in-out;
+    }
+
+        .form-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.15);
+        }
+
+    /* FOCUS EFFECT */
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #6610f2;
+        box-shadow: 0 0 8px rgba(102, 16, 242, 0.4);
+    }
+
+    /* GRADIENT BUTTON */
+    .btn-gradient {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+        color: white;
+        border: none;
+        transition: 0.3s;
+    }
+
+        .btn-gradient:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+</style>
